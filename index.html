@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services · Tarot Readings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5ecda;
+    --bg-alt:#fffbf1;
+    --parchment:#272149;
+    --parchment-dim:#6c6389;
+    --line: rgba(39,33,73,0.14);
+    --highlight:#b5651d;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  button{font-family:inherit;}
+
+  body{
+    background:
+      radial-gradient(ellipse at 15% -8%, rgba(212,63,116,0.10), transparent 42%),
+      radial-gradient(ellipse at 88% 6%, rgba(49,64,143,0.09), transparent 46%),
+      radial-gradient(ellipse at 50% 70%, rgba(181,101,29,0.06), transparent 50%),
+      var(--bg);
+    color:var(--parchment);
+    font-family:'Crimson Text', serif;
+    font-size:18px;
+    line-height:1.55;
+    padding:0 0 80px;
+    -webkit-text-size-adjust:100%;
+  }
+
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px;}
+
+  /* ===== MASTHEAD ===== */
+  .masthead{
+    position:relative;
+    padding:56px 20px 30px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-burst{
+    position:absolute;
+    top:-90px;
+    left:50%;
+    transform:translateX(-50%);
+    width:520px;
+    height:520px;
+    max-width:none;
+    z-index:0;
+    pointer-events:none;
+  }
+  .masthead-inner{position:relative; z-index:1;}
+
+  .sparkle{position:absolute; z-index:0; pointer-events:none; opacity:0.75;}
+
+  .sigils{
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+  }
+  .sigils svg{width:32px;height:32px;opacity:0.9;}
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:clamp(2.2rem, 8vw, 3.6rem);
+    letter-spacing:-0.01em;
+    text-transform:lowercase;
+    color:var(--parchment);
+  }
+  .subtitle{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1rem, 3vw, 1.15rem);
+    color:var(--parchment-dim);
+    margin-top:10px;
+    padding:0 10px;
+  }
+
+  /* ===== TABS ===== */
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:none;
+    border:1px solid var(--line);
+    color:var(--parchment-dim);
+    padding:10px 20px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .tab-btn.active{
+    color:var(--bg);
+    background:var(--parchment);
+    border-color:var(--parchment);
+  }
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ===== ABOUT ===== */
+  .about{
+    max-width:560px;
+    margin:40px auto 0;
+    text-align:left;
+  }
+  .about h2{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    margin-bottom:16px;
+    color:var(--parchment);
+  }
+  .about p{
+    color:var(--parchment-dim);
+    margin-bottom:14px;
+    font-size:1.02rem;
+  }
+
+  /* ===== TAROT HIGHLIGHT ===== */
+  .tarot-hero{
+    margin-top:18px;
+    padding:2px;
+    border-radius:20px;
+    background: linear-gradient(135deg, rgba(181,101,29,0.55), rgba(212,63,116,0.35), rgba(49,64,143,0.15));
+  }
+  .tarot-hero-inner{
+    background:var(--bg-alt);
+    border-radius:18px;
+    padding:30px 28px;
+    box-shadow:0 10px 30px rgba(39,33,73,0.06);
+  }
+  .tarot-eyebrow{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--highlight);
+    border:1px solid var(--highlight);
+    border-radius:999px;
+    padding:4px 12px;
+    margin-bottom:16px;
+  }
+  .tarot-hero h2{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.7rem;
+    color:var(--parchment);
+    margin-bottom:6px;
+  }
+  .tarot-hero .lede{
+    color:var(--parchment-dim);
+    font-size:0.98rem;
+    margin-bottom:24px;
+    max-width:480px;
+  }
+
+  .service{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .service:last-child{border-bottom:none;}
+  .service-info h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.1rem;
+    color:var(--parchment);
+    margin-bottom:5px;
+  }
+  .service-info p{
+    color:var(--parchment-dim);
+    font-size:0.92rem;
+  }
+  .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.9rem;
+    font-weight:600;
+    color:var(--highlight);
+    white-space:nowrap;
+    padding:5px 12px;
+    border:1px solid var(--highlight);
+    border-radius:999px;
+    flex-shrink:0;
+    margin-top:2px;
+  }
+
+  .themed-list{
+    margin-top:20px;
+    padding:20px 24px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 8px 24px rgba(39,33,73,0.05);
+  }
+  .themed-list .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--parchment-dim);
+    margin-bottom:6px;
+  }
+  .themed-list .price-flat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--highlight);
+    margin-bottom:18px;
+  }
+  .themed-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 24px;
+  }
+  .themed-item h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1rem;
+    margin-bottom:4px;
+    color:var(--parchment);
+  }
+  .themed-item p{
+    font-size:0.86rem;
+    color:var(--parchment-dim);
+  }
+
+  /* ===== NOTES ===== */
+  .notes{
+    margin-top:52px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    color:var(--parchment-dim);
+    font-size:0.9rem;
+  }
+  .notes ul{padding-left:20px;margin-top:10px;}
+  .notes li{margin-bottom:6px;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    position:relative;
+    margin-top:48px;
+    text-align:center;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  footer .glyph{
+    width:16px;height:16px;
+    margin:0 auto 10px;
+    display:block;
+  }
+  footer .handle{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--parchment);
+  }
+
+  @media (max-width:600px){
+    body{font-size:16px;}
+    .themed-grid{grid-template-columns:1fr;}
+    .tab-btn{padding:9px 16px;font-size:0.7rem;}
+    .tarot-hero-inner{padding:24px 20px;}
+  }
+
+  @media (max-width:380px){
+    .wrap{padding:0 16px;}
+    .sigils{gap:16px;}
+    .sigils svg{width:26px;height:26px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+
+  <svg class="hero-burst" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="burstFill" cx="50%" cy="46%" r="55%">
+        <stop offset="0%" stop-color="#f6c86a"/>
+        <stop offset="35%" stop-color="#e8a33d" stop-opacity="0.75"/>
+        <stop offset="62%" stop-color="#d6497a" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#31408f" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g opacity="0.9">
+      <path d="M260 30 L281 205 L440 120 L303 235 L490 260 L303 285 L440 400 L281 315 L260 490 L239 315 L80 400 L217 285 L30 260 L217 235 L80 120 L239 205 Z" fill="url(#burstFill)"/>
+      <path d="M260 90 L270 205 L340 150 L280 225 L410 260 L280 295 L340 370 L270 315 L260 430 L250 315 L180 370 L240 295 L110 260 L240 225 L180 150 L250 205 Z" fill="#fbe3ad" opacity="0.55"/>
+    </g>
+  </svg>
+  <svg class="sparkle" style="top:36px; left:8%; width:18px; height:18px;" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#d43f74"/></svg>
+  <svg class="sparkle" style="top:70px; right:10%; width:14px; height:14px;" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#31408f"/></svg>
+  <svg class="sparkle" style="top:150px; right:20%; width:10px; height:10px;" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#b5651d"/></svg>
+
+  <div class="masthead-inner">
+    <div class="sigils">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#b5651d" stroke-width="1.6"><circle cx="20" cy="20" r="12"/><path d="M20 8v6M20 26v6M8 20h6M26 20h6"/></svg>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#b5651d" stroke-width="1.6"><path d="M12 14h16v14a3 3 0 01-3 3H15a3 3 0 01-3-3V14z"/><path d="M12 14l3-6h10l3 6"/></svg>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#b5651d" stroke-width="1.4"><path d="M20 6c-8 6-8 12-8 16a8 8 0 0016 0c0-4 0-10-8-16z"/></svg>
+    </div>
+    <h1>services</h1>
+    <p class="subtitle">tarot readings for the questions that keep circling back</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('services', this)">Services</button>
+      <button class="tab-btn" onclick="showTab('about', this)">About me</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== ABOUT ===== -->
+  <div id="about" class="tab-panel">
+    <div class="about">
+      <h2>who's reading the cards</h2>
+      <p>I read tarot. An old craft, done my own way — no filler, no vague guesswork, just a clear reading of what the cards actually show.</p>
+      <p>Outside the table: I illustrate, design games, train, and keep plants. 25 years old.</p>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <div id="services" class="tab-panel active">
+
+    <div class="tarot-hero">
+      <div class="tarot-hero-inner">
+        <span class="tarot-eyebrow">Specialty</span>
+        <h2>Tarot Readings</h2>
+        <p class="lede">From quick pulls to deep dives. This is where I spend most of my time, and where I do my best work.</p>
+
+        <div class="service">
+          <div class="service-info">
+            <h3>Simple Reading</h3>
+            <p>One question, one card. Straight to the point, no rambling.</p>
+          </div>
+          <div class="price">$7 / question</div>
+        </div>
+        <div class="service">
+          <div class="service-info">
+            <h3>3-Question Package</h3>
+            <p>Three pulls in one session. Great for splitting by area (love, work, health) and walking away with the full picture.</p>
+          </div>
+          <div class="price">$18</div>
+        </div>
+        <div class="service">
+          <div class="service-info">
+            <h3>Birth Reading</h3>
+            <p>Two fixed cards from the day you were born. I explain what they say about your personal purpose — what you came here to do.</p>
+          </div>
+          <div class="price">$30</div>
+        </div>
+        <div class="service">
+          <div class="service-info">
+            <h3>Month Ahead Reading</h3>
+            <p>A quick overview of the next 30 days. Good for planning ahead instead of waiting for a problem to show up.</p>
+          </div>
+          <div class="price">$18</div>
+        </div>
+        <div class="service">
+          <div class="service-info">
+            <h3>Year Ahead Reading</h3>
+            <p>A full reading for the whole year, done exclusively at the start of each year. A wide-angle view to plan the next 12 months.</p>
+          </div>
+          <div class="price">$55</div>
+        </div>
+        <div class="service">
+          <div class="service-info">
+            <h3>Monthly Tarot Lessons</h3>
+            <p>Two lessons a month, at your own pace. I teach you to actually read the cards, not memorize a glossary.</p>
+          </div>
+          <div class="price">$30/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="themed-list">
+      <div class="eyebrow">Themed readings</div>
+      <div class="price-flat">All for $45 · includes a 6-month outlook</div>
+      <div class="themed-grid">
+        <div class="themed-item">
+          <h4>Temple of Aphrodite</h4>
+          <p>Focused on love, desire, and a relationship — current or future.</p>
+        </div>
+        <div class="themed-item">
+          <h4>Path to Success</h4>
+          <p>Focused on career, money, and life direction.</p>
+        </div>
+        <div class="themed-item">
+          <h4>Crossroads</h4>
+          <p>For when two or more choices are on the table and none feel right.</p>
+        </div>
+        <div class="themed-item">
+          <h4>Call of Destiny</h4>
+          <p>A wider reading, about purpose and where your life is heading.</p>
+        </div>
+        <div class="themed-item">
+          <h4>Others by request</h4>
+          <p>Have a specific theme in mind? Just ask.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <ul>
+        <li>Payment is handled through PayPal, in USD.</li>
+        <li>Readings are done by DM — send your question(s) and I'll get back to you.</li>
+        <li>A tarot reading is not a substitute for a doctor, therapist, or lawyer.</li>
+        <li>Payment is arranged before I start the reading.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <svg class="glyph" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#d43f74"/></svg>
+    <div class="handle">@felixdsilvap</div>
+    <div class="handle" style="font-size:0.95rem; opacity:0.7; margin-top:4px;">art: @sourhwolfy</div>
+  </footer>
+
+</div>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
